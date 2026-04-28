@@ -1,0 +1,14 @@
+{
+  "name": "teams-action-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local chat agent for summarising Microsoft Teams chats and tracking pending items.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

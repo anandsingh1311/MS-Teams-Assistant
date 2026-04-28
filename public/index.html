@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teams Action Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Settings and Teams context">
+        <div class="brand">
+          <div class="brand-mark">TA</div>
+          <div>
+            <h1>Teams Action Agent</h1>
+            <p>Summaries, follow-ups, and pending work.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Credentials</h2>
+            <span id="sync-status" class="status-pill">Not synced</span>
+          </div>
+          <label>
+            OpenAI API key
+            <input id="openai-key" autocomplete="off" type="password" placeholder="sk-..." />
+          </label>
+          <label>
+            Teams access token
+            <textarea id="teams-token" spellcheck="false" placeholder="Paste Microsoft Graph access token"></textarea>
+          </label>
+          <div class="row">
+            <label>
+              Chats
+              <input id="chat-limit" type="number" min="1" max="50" value="15" />
+            </label>
+            <label>
+              Messages
+              <input id="message-limit" type="number" min="5" max="50" value="25" />
+            </label>
+          </div>
+          <button id="sync-button" class="primary-button" type="button">Sync Teams</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Model</h2>
+            <button id="refresh-models" class="icon-button" type="button" title="Refresh models">R</button>
+          </div>
+          <select id="model-select" aria-label="OpenAI model"></select>
+        </section>
+
+        <section class="panel context-panel">
+          <div class="panel-title">
+            <h2>Synced Chats</h2>
+            <span id="chat-count" class="muted">0</span>
+          </div>
+          <div id="chat-list" class="chat-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-label="Agent workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Private local assistant</p>
+            <h2>Ask about your Teams work</h2>
+          </div>
+          <button id="analyze-button" class="secondary-button" type="button">Analyze pending items</button>
+        </header>
+
+        <section class="insights-grid" aria-label="Teams insights">
+          <article class="summary-pane">
+            <h3>Summary</h3>
+            <p id="summary-text">Sync Teams, then run analysis to get a concise briefing.</p>
+          </article>
+          <article class="pending-pane">
+            <div class="panel-title">
+              <h3>Pending on me</h3>
+              <span id="pending-count" class="status-pill">0</span>
+            </div>
+            <ul id="pending-list" class="pending-list"></ul>
+          </article>
+        </section>
+
+        <section class="chat-pane" aria-label="Agent chat">
+          <div id="messages" class="messages">
+            <div class="message assistant">
+              <div class="bubble">
+                Hi. Paste your Teams access token, sync your chats, choose a model, and ask me what needs your attention.
+              </div>
+            </div>
+          </div>
+          <form id="chat-form" class="composer">
+            <textarea id="chat-input" rows="2" placeholder="Ask for a recap, blockers, or what to reply next..."></textarea>
+            <button class="send-button" type="submit">Send</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <template id="pending-template">
+      <li>
+        <button type="button" class="check-button" aria-label="Mark complete">OK</button>
+        <div>
+          <strong></strong>
+          <p></p>
+          <small></small>
+        </div>
+      </li>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
